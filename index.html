@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>JayBeeFarms: Garden Defense</title>
+<meta name="description" content="Aphids, gnats, algae and root rot are after the garden. Catch the light, plant your pods, hold the deck.">
+<meta name="theme-color" content="#18435D">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="on-title">
+<i id="safe"></i>
+<canvas id="stage" aria-label="JayBeeFarms: Garden Defense playfield"></canvas>
+
+<div id="hud" class="play-only">
+  <div class="pill" id="lightPill" aria-live="off"><canvas id="lightIcon" width="96" height="96"></canvas><b id="lightNum">150</b></div>
+  <div id="meter"><span id="waveLabel">Get ready</span><div class="track"><i id="trackFill"></i><span id="pips"></span><canvas id="trackHead" width="80" height="80"></canvas></div></div>
+  <button class="tool" id="snipBtn" aria-label="Shears: remove a plant" title="Shears (S)"><svg viewBox="0 0 32 32"><path d="M12 19 25 5M20 19 7 5"/><circle cx="9" cy="23" r="4.6"/><circle cx="23" cy="23" r="4.6"/></svg></button>
+  <button class="tool" id="pauseBtn" aria-label="Pause" title="Pause (P)"><svg viewBox="0 0 32 32"><path d="M11 7v18M21 7v18"/></svg></button>
+</div>
+<div id="tray" class="play-only" role="toolbar" aria-label="Defenders"></div>
+<div id="tip" role="status"></div>
+<div id="toast" role="status"></div>
+<div id="hint"><span></span><svg viewBox="0 0 40 46"><path d="M20 43 6 27h8V4h12v23h8z"/></svg></div>
+<div id="banner" aria-live="polite"><div class="ribbon"><small></small><strong></strong></div></div>
+
+<section id="title" class="screen">
+  <h1 class="sr">JayBeeFarms: Garden Defense</h1>
+  <div class="title-foot">
+    <div class="row"><button class="btn big" id="playBtn">Play</button><button class="btn ghost" id="guideBtn">Field guide</button></div>
+    <p class="tag">Pests are after the garden. Hold the deck.</p>
+    <p class="best" id="best"></p>
+  </div>
+</section>
+
+<section id="pause" class="screen modal"><div class="panel small">
+  <h2>Paused</h2>
+  <button class="btn big" id="resumeBtn">Keep growing</button>
+  <div class="row"><button class="btn sw" id="sfxBtn" aria-pressed="true">Sound</button><button class="btn sw" id="musBtn" aria-pressed="true">Music</button></div>
+  <div class="row"><button class="btn ghost" id="guideBtn2">Field guide</button><button class="btn ghost" id="quitBtn">Quit run</button></div>
+</div></section>
+
+<section id="end" class="screen modal"><div class="panel">
+  <canvas id="endArt" width="720" height="350"></canvas>
+  <h2 id="endTitle"></h2><p id="endText"></p>
+  <div id="leaves" aria-hidden="true"></div>
+  <dl id="stats"></dl>
+  <div class="row"><button class="btn big" id="againBtn">Play again</button><button class="btn ghost" id="otherBtn">Main menu</button></div>
+  <a class="btn maps" id="mapsBtn" href="https://jaybeefarms.com/pages/free-seed-starter-planting-maps" target="_blank" rel="noopener">Get the free planting maps</a>
+</div></section>
+
+<section id="guide" class="screen modal"><div class="panel wide">
+  <header><h2>Field guide</h2><button class="tool" id="guideClose" aria-label="Close"><svg viewBox="0 0 32 32"><path d="M8 8l16 16M24 8 8 24"/></svg></button></header>
+  <div class="scroll"><h3>In your corner</h3><div class="grid" id="gDef"></div><h3>After your garden</h3><div class="grid" id="gPest"></div></div>
+</div></section>
+<noscript>JayBeeFarms: Garden Defense needs JavaScript to run.</noscript>
+<script src="js/sim.js"></script><script src="js/art.js"></script><script src="js/sfx.js"></script><script src="js/audio.js"></script><script src="js/scene.js"></script><script src="js/fx.js"></script><script src="js/title.js"></script><script src="js/ui.js"></script><script src="js/main.js"></script>
+</body>
+</html>
