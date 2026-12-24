@@ -31,6 +31,7 @@
     <div class="row"><button class="btn big" id="playBtn">Play</button><button class="btn ghost" id="guideBtn">Field guide</button></div>
     <p class="tag">Pests are after the garden. Hold the deck.</p>
     <p class="best" id="best"></p>
+    <button class="strip" id="titleStrip"><b></b><span></span></button>
   </div>
 </section>
 
@@ -46,8 +47,17 @@
   <h2 id="endTitle"></h2><p id="endText"></p>
   <div id="leaves" aria-hidden="true"></div>
   <dl id="stats"></dl>
+  <button class="strip" id="endStrip"><b></b><span></span></button>
   <div class="row"><button class="btn big" id="againBtn">Play again</button><button class="btn ghost" id="otherBtn">Main menu</button></div>
   <a class="btn maps" id="mapsBtn" href="https://jaybeefarms.com/pages/free-seed-starter-planting-maps" target="_blank" rel="noopener">Get the free planting maps</a>
+</div></section>
+
+<section id="board" aria-label="This week's top 10"><div class="panel">
+  <header><h2>This week’s top 10</h2><button class="tool" id="boardClose" aria-label="Close"><svg viewBox="0 0 32 32"><path d="M8 8l16 16M24 8 8 24"/></svg></button></header>
+  <form id="boardForm" hidden autocomplete="off"><p id="boardRun"></p><div><input id="boardName" maxlength="12" placeholder="Nickname" aria-label="Nickname for the board" enterkeyhint="send" autocapitalize="words" spellcheck="false"><button class="btn" id="boardSend">Submit</button></div></form>
+  <p id="boardSay" role="status"></p>
+  <ol id="boardRows"></ol><p id="boardMsg"></p>
+  <p class="reset">Starts fresh Monday, midnight Eastern</p>
 </div></section>
 
 <section id="guide" class="screen modal"><div class="panel wide">
@@ -55,6 +65,6 @@
   <div class="scroll"><h3>In your corner</h3><div class="grid" id="gDef"></div><h3>After your garden</h3><div class="grid" id="gPest"></div></div>
 </div></section>
 <noscript>JayBeeFarms: Garden Defense needs JavaScript to run.</noscript>
-<script src="js/sim.js"></script><script src="js/art.js"></script><script src="js/sfx.js"></script><script src="js/audio.js"></script><script src="js/scene.js"></script><script src="js/fx.js"></script><script src="js/title.js"></script><script src="js/ui.js"></script><script src="js/main.js"></script>
+<script src="js/sim.js"></script><script src="js/art.js"></script><script src="js/sfx.js"></script><script src="js/audio.js"></script><script src="js/scene.js"></script><script src="js/fx.js"></script><script src="js/title.js"></script><script src="js/ui.js"></script><script src="js/board.js"></script><script src="js/main.js"></script>
 </body>
 </html>

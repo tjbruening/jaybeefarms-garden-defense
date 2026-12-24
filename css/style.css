@@ -173,3 +173,45 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 @media (max-height:719px) and (orientation:portrait){body.port #end .row{flex-wrap:nowrap;gap:10px}body.port #end .row .btn{height:52px;padding:0 13px 2px;font-size:17px}body.port #end .row .btn.big{padding:0 18px 3px;font-size:21px;border-radius:18px}body.port .maps{margin-top:14px;height:46px}}
 @media (max-height:590px) and (orientation:portrait){body.port #endArt{display:none}body.port #end h2{font-size:27px;padding:0 30px}body.port #end .panel p{font-size:16px;margin-top:5px}body.port #end #stats{grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0 14px}body.port #stats div{padding:7px 2px}body.port #stats dt{font-size:12px}body.port #stats dd{font-size:21px}}
 @media (max-width:340px) and (orientation:portrait){body.port #end .row .btn,body.port .maps{font-size:15px;padding:0 9px 2px}body.port #end .row .btn.big{font-size:18px;padding:0 13px 3px}body.port #end .panel{padding:14px 13px 18px}body.port #end h2{font-size:24px}body.port #end .panel p{font-size:15px}}
+
+/* ---- weekly board. Wide screens: a card beside the logo and beside the end panel. Phones: a strip that opens it. */
+#board{position:absolute;z-index:6;visibility:hidden;opacity:0}
+#board .panel{width:100%;transform:none;--r:clamp(17px,2.95vh,30px);border-radius:22px;padding:14px 14px 10px;box-shadow:inset 0 0 0 3px var(--blue),inset 0 0 0 5px rgba(255,255,255,.85),0 6px 0 var(--ink)}
+#board header{display:flex;align-items:center;justify-content:center}#board h2{font-size:clamp(16px,2.5vh,23px);line-height:1.15;margin-bottom:5px}#boardClose{display:none}
+#boardRows{list-style:none;padding:0;text-align:left;font-size:calc(var(--r)*.66);font-variant-numeric:tabular-nums}
+#boardRows li{display:grid;grid-template-columns:1.6em minmax(0,1fr) auto 3.4em;gap:.45em;align-items:center;height:var(--r);padding:0 .5em;border-radius:7px;line-height:1}
+#boardRows li:nth-child(odd){background:rgba(255,255,255,.09)}#boardRows li.me{background:#fff;color:var(--blue)}
+#boardRows i,#boardRows em{font-style:normal}#boardRows b{font-weight:900;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.3}#boardRows em{text-align:right;font-weight:900}#boardRows span{white-space:nowrap}
+#board p{font-size:15px;line-height:1.3;margin:6px auto 0;color:#fff}#board p:empty{display:none}#board .reset{font-size:13px;color:var(--pale)}#boardSay{font-weight:900}#boardSay.bad{font-weight:500}
+#boardForm[hidden]{display:none}#boardForm{margin:0 0 8px}#boardForm div{display:flex;gap:8px;margin-top:8px}
+#boardName{flex:1;min-width:0;height:46px;border:3px solid var(--ink);border-radius:14px;padding:0 12px;font:900 18px Podling,system-ui,sans-serif;color:var(--blue);background:#fff;user-select:text;-webkit-user-select:text;touch-action:manipulation}
+#boardName::placeholder{color:#5c7f93;font-weight:500}#boardName:focus{outline:4px solid var(--sun);outline-offset:1px}
+#boardForm .btn{height:46px;padding:0 16px 2px;font-size:17px;border-radius:14px}#boardForm .btn:disabled{opacity:.6}
+.strip{display:none;align-items:center;justify-content:center;gap:9px;max-width:100%;height:42px;padding:0 15px 1px;border-radius:14px;background:#fff;color:var(--blue);border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);font-size:15px;white-space:nowrap}
+.strip b{font-weight:900}.strip span{overflow:hidden;text-overflow:ellipsis}.strip span:empty{display:none}.strip:active{transform:translateY(4px);box-shadow:0 0 0 var(--ink)}
+body.guiding #board{visibility:hidden!important}
+
+@media (min-width:980px){
+ body.board-title:not(.port):not(.short) #board{visibility:visible;opacity:1;transition:opacity .3s;right:max(14px,calc(50% - 62vh - 90px));top:9vh;width:min(25.5vw,340px)}
+ body.board-end:not(.port):not(.short) #end{padding-right:354px}
+ body.board-end:not(.port):not(.short) #end.show~#board{visibility:visible;opacity:1;transition:opacity .3s;width:326px;left:min(calc(50% + 117px),calc(100% - 340px));top:50%;transform:translateY(-50%)}
+}
+/* everywhere else the strip stands in, and opens the same board as a sheet */
+@media (max-width:979px){body.board-title #titleStrip,body.board-end #endStrip{display:inline-flex}}
+body.port.board-title #titleStrip,body.short.board-title #titleStrip,body.port.board-end #endStrip,body.short.board-end #endStrip{display:inline-flex}
+body.board-open #board{visibility:visible!important;opacity:1;transition:opacity .2s;inset:0!important;width:auto!important;transform:none!important;display:grid;place-items:center;padding:12px;background:rgba(16,30,48,.72)}
+body.board-open #board .panel{width:min(400px,100%);max-height:100%;overflow-y:auto;touch-action:pan-y;--r:clamp(23px,4.4vh,32px);padding:18px 16px 14px}
+body.board-open #board header{justify-content:space-between;margin-bottom:8px}body.board-open #board h2{font-size:24px;margin:0}body.board-open #boardClose{display:grid;width:44px;height:44px}
+body.board-open #boardRows{font-size:clamp(14px,4.1vw,17px)}
+.title-foot .strip{margin-top:10px}#endStrip{margin:0 auto 16px}
+@media (max-width:1100px){#board .reset{font-size:12px}}
+/* room for the strip: on upright phones the four numbers share a row; on sideways phones the strip sits beside the maps button */
+@media (max-width:979px),(orientation:portrait){body.port.board-end #end #stats{grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0 14px}body.port.board-end #end #stats div{padding:8px 2px 7px}body.port.board-end #end #stats dt{font-size:12px}body.port.board-end #end #stats dd{font-size:22px}}
+@media (max-width:480px){#endStrip span{display:none}#endStrip{margin-bottom:14px;height:40px}}
+body.port.board-title .tag{margin-top:9px}body.port.board-title .title-foot .btn.big{height:58px;font-size:25px}body.port.board-title #titleStrip{margin-top:7px;height:38px}
+@media (max-height:640px) and (orientation:portrait){body.port.board-title .title-foot .btn.big{height:50px;font-size:22px;border-radius:18px}body.port.board-title .title-foot .btn:not(.big){height:44px;font-size:17px}body.port.board-title .tag{margin-top:7px;font-size:15px}body.port.board-title #titleStrip{margin-top:4px;height:33px;font-size:14px}}
+body.short.board-title #titleStrip{position:fixed;right:12px;top:52px;margin:0;max-width:calc(50vw - 118px)}
+body.short.board-end #end .panel{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 12px}body.short.board-end #end :is(h2,p,dl,.row){width:100%}body.short.board-end #end .panel p{max-width:none}
+body.short.board-end #endStrip{order:2;margin:12px 0 0;height:42px}body.short.board-end #endStrip span{display:none}body.short.board-end .maps{order:3}
+body.board-end:not(.board-open) #boardRows{font-size:min(calc(var(--r)*.66),15px)}
+@media (max-height:350px){body.short.board-end #end .panel{padding-top:12px}body.short.board-end #end .panel h2{font-size:25px}body.short.board-end #end .panel p{font-size:15px;line-height:1.25;margin-top:2px}body.short.board-end #end #stats{margin:7px 0 10px}body.short.board-end #end #stats div{padding:6px 4px}}

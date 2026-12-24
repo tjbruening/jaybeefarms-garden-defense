@@ -36,9 +36,9 @@
     if (from) { s = structuredClone(from); s.pumps = s.pumps.map(() => true); s.light += 150; s.phaseT = 5; s.phase = s.wave ? 'rest' : 'ready'; tut = 0; }
     else { s = Sim.create({ seed: (Math.random() * 1e9) | 0 }); saves = []; tut = store.get('gd-tut') ? 0 : 1; tutT = 0; }
     v.day = Math.max(0, s.wave - 1); v.bloom = 0;
-    go('play'); resize(); Sound.duck(1); Sound.mood(0); Sound.music(true); Sound.play('wave');
+    go('play'); Board.start(!from); resize(); Sound.duck(1); Sound.mood(0); Sound.music(true); Sound.play('wave');
   }
-  function toTitle() { show('#end', false); show('#pause', false); paused = false; titleT = 0; Object.assign(v, { lost: false, party: false, day: 1, flicker: .4 }); Fx.clear(); UI.hint(); select(null); go('title'); resize(); best(); Sound.mood(0); Sound.music(true); }
+  function toTitle() { show('#end', false); show('#pause', false); paused = false; titleT = 0; Object.assign(v, { lost: false, party: false, day: 1, flicker: .4 }); Fx.clear(); UI.hint(); select(null); go('title'); Board.title(); resize(); best(); Sound.mood(0); Sound.music(true); }
   function best() { const b = store.get('gd-best'); $('#best').textContent = b ? b.won ? `Best run: ${b.leaves} of 3 leaves` : `Best run: wave ${b.wave} of ${Sim.WAVES.length}` : ''; }
   function pause(p) { if (mode !== 'play' || overT) return; paused = p; show('#pause', p); Sound.duck(p ? .35 : 1); if (p) syncAudio(); }
   function syncAudio() { $('#sfxBtn').setAttribute('aria-pressed', Sound.on.sfx); $('#musBtn').setAttribute('aria-pressed', Sound.on.music); }
@@ -50,6 +50,7 @@
     const stats = [['Pests popped', st.popped], ['Pods planted', st.planted], ['Light caught', st.light], ['Time', Math.round(s.t), clock]];
     UI.end(win ? { win, title: 'Garden saved!', text: leaves === 3 ? 'Not one pump fired. The nursery slept right through it.' : leaves === 2 ? 'A close call or two, but every seedling made it to morning.' : 'The pumps ran dry, the seedlings are safe. That counts.', leaves, stats, again: 'Play again', other: 'Main menu' }
       : { title: 'They got the garden', text: `You held the deck to wave ${s.wave} of ${Sim.WAVES.length}. Try that wave again with fresh pumps and 150 extra light.`, stats, again: `Retry wave ${Math.max(1, s.wave)}`, other: 'Start over' });
+    Board.over(s, win);
     Sound.duck(.5);
   }
 
@@ -291,5 +292,5 @@
   // ------------------------------------------------------------ go
   window.GD = { get s() { return s; }, set s(x) { s = x; }, get mode() { return mode; }, set speed(x) { speed = x; }, get sel() { return sel; }, v, begin, orbPos, pause, get over() { return overT; }, get dprCap() { return dprCap; } };
   UI.buildTray(); UI.buildPips(); syncAudio(); best();
-  Promise.all([document.fonts.load('900 40px Podling'), document.fonts.load('500 16px Podling')]).catch(() => {}).then(() => { v.day = 1; go('title'); resize(); requestAnimationFrame(frame); document.documentElement.classList.add('ready'); });
+  Promise.all([document.fonts.load('900 40px Podling'), document.fonts.load('500 16px Podling')]).catch(() => {}).then(() => { v.day = 1; go('title'); Board.title(); resize(); requestAnimationFrame(frame); document.documentElement.classList.add('ready'); });
 })();
